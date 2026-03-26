@@ -49,10 +49,41 @@
             background-color: #0d1528;
             transition: all 0.4s ease;
             gap: 40px;
+            box-sizing: border-box;
             
 
 
             
+        }
+
+        .divTemp {
+                        min-height: 100px;
+            width: 100%;
+            border: 1px solid #1f2a4d;
+            display: flex;
+            /* justify-content: center; */
+            /* align-items: center; */
+            /* flex-direction: column; */
+            margin: 0px;
+            border-radius: 20px;
+            background-color: #0d1528;
+            transition: all 0.4s ease;
+            gap: 20px;
+            box-sizing: border-box;
+            box-shadow: 0 0px 6px white;
+            
+        }
+
+        .firstPart {
+            width: 80%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .secondPart {
+            width: 20%;
+            padding: 20px;
         }
 
         .card:hover {
@@ -67,6 +98,7 @@
             grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             gap: 20px;
             padding: 20px;
+            box-sizing: border-box;
             
             
         
@@ -109,9 +141,10 @@
             cursor: pointer;
         }
 
-        h1 {
+        h3 {
             color: white;
-            text-align: center;
+            /* text-align: left; */
+            padding: 10px 20px;
             
         }
 
@@ -231,6 +264,29 @@
             mix-blend-mode: difference;
         }
 
+        h4 {
+            color: white;
+            padding-left: 20px;
+            padding-top: 20px;
+            text-align: left;
+        }
+
+        .paraHeading {
+            margin-left: 20px;
+            text-align: left;
+            font-size: 14px;
+            color: #717c9e;
+        }
+
+
+        .paraHeading2 {
+           
+            text-align: left;
+            font-size: 11px;
+            color: #717c9e;
+            text-align: left;
+        }
+       
 
     </style>
 </head>
@@ -244,6 +300,19 @@
             </ul>
         </nav>
     <div class="container" id="bigBox">
+        <div class="divTemp">
+            <div class="firstPart">
+                <h4>How to use this as a beginner</h4>
+                <p class="paraHeading">Pick a product that feels similar to the app you're cloning (store, dashboard, chat, etc). Reuse its roles, not just its hex codes: primary button, sidebar background, text color, success state.</p>
+
+            </div>
+            <div class="secondPart">
+                <p class="paraHeading2">1. Choose a brand that matches your layout.</p>
+                <p class="paraHeading2">2. Copy colors into your Tailwind config or CSS variables.</p>
+                <p class="paraHeading2">3. Keep it consistent: don't mix too many brands in one UI.</p>
+
+            </div>
+        </div>
         
 
     </div>
@@ -268,12 +337,17 @@
         //creating elements appending them into container div directly as well as setting
         //classes and id's to them.
         for (let i=0; i < apps.length; i++){
-            const allDiv = document.createElement('div')
+            const allDiv = document.createElement('div');
             const para = document.createElement('p');
-            bigBox.append(allDiv)
-            allDiv.classList.add("card")
-            allDiv.setAttribute("id", "card"+i)
-            allDiv.innerHTML = "<h1>" + apps[i].name + "</h1>";
+            const sp = document.createElement("span");
+            bigBox.append(allDiv);
+            allDiv.classList.add("card");
+            allDiv.setAttribute("id", "card"+i);
+            allDiv.innerHTML = "<h3>" + apps[i].name + "</h3>";
+            // allDiv.append(sp);
+            // sp.classList.add("spHeading");
+            // sp.innerHTML = "hllo"
+            
          
            
             
